@@ -1,0 +1,68 @@
+name: weaver-girl-registry
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-change-me}
+      MYSQL_DATABASE: weaver_registry
+      MYSQL_USER: registry
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-registry-change-me}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD:-root-change-me}"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "no", "--save", ""]
+    networks: [internal]
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      REGISTRY_PORT: 8080
+      REGISTRY_DB_URL: jdbc:mysql://db:3306/weaver_registry?useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+      REGISTRY_DB_USER: registry
+      REGISTRY_DB_PASSWORD: ${MYSQL_PASSWORD:-registry-change-me}
+      REGISTRY_REDIS_HOST: redis
+      REGISTRY_JWT_SECRET: ${REGISTRY_JWT_SECRET:-change-me-0123456789abcdef0123456789abcdef}
+      REGISTRY_ADMIN_PASSWORD: ${REGISTRY_ADMIN_PASSWORD:-admin-change-me}
+      REGISTRY_SEED_SAMPLE_PLUGINS: "false"
+      REGISTRY_CORS_ORIGINS: ${REGISTRY_CORS_ORIGINS:-http://localhost:8080}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    ports:
+      - "${REGISTRY_PUBLISHED_PORT:-8080}:8080"
+    volumes:
+      - registry-artifacts:/data/artifacts
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "-", "http://127.0.0.1:8080/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  mysql-data:
+  registry-artifacts:

@@ -1,0 +1,23 @@
+server:
+  port: ${REGISTRY_PORT:8080}
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: weaver-girl-registry
+  datasource:
+    url: ${REGISTRY_DB_URL:jdbc:mysql://localhost:3306/weaver_registry?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${REGISTRY_DB_USER:registry}
+    password: ${REGISTRY_DB_PASSWORD:registry}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${REGISTRY_DDL_AUTO:update}
+
+registry:
+  storage-root: ${REGISTRY_STORAGE_ROOT:./data/artifacts}
+  bootstrap:
+    seed-sample-plugins: ${REGISTRY_SEED_SAMPLE_PLUGINS:false}
+  scheduling:
+    enabled: false

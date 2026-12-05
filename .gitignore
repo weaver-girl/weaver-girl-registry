@@ -1,0 +1,20 @@
+# build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+frontend/tsconfig*.tsbuildinfo
+
+# local state
+backend/data/
+*.log
+.DS_Store
+
+# editor
+.idea/
+.vscode/
+*.iml
+
+# local environment
+.env
+.env.local
+server-url.txt

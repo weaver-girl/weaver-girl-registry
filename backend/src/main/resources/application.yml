@@ -1,0 +1,78 @@
+server:
+  port: ${REGISTRY_PORT:8080}
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: weaver-girl-registry
+  datasource:
+    url: ${REGISTRY_DB_URL:jdbc:mysql://localhost:3306/weaver_registry?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false&rewriteBatchedStatements=true}
+    username: ${REGISTRY_DB_USER:registry}
+    password: ${REGISTRY_DB_PASSWORD:registry}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        order_inserts: true
+        order_updates: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  data:
+    redis:
+      host: ${REGISTRY_REDIS_HOST:localhost}
+      port: ${REGISTRY_REDIS_PORT:6379}
+      timeout: 2s
+      connect-timeout: 2s
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+registry:
+  jwt:
+    # Leave empty in development: a random key is generated per boot (tokens die on restart).
+    # In production set REGISTRY_JWT_SECRET to a base64 or plain string of at least 32 bytes.
+    secret: ${REGISTRY_JWT_SECRET:}
+    ttl: ${REGISTRY_JWT_TTL:12h}
+  storage-root: ${REGISTRY_STORAGE_ROOT:./data/artifacts}
+  # The newest weaver-girl-api contract this registry accepts, and the newest agent release.
+  # Publishing a plugin built against a newer contract is refused, matching the loader.
+  supported-api-version: ${REGISTRY_SUPPORTED_API_VERSION:1.0.0}
+  latest-agent-version: ${REGISTRY_LATEST_AGENT_VERSION:1.0.0}
+  github:
+    token: ${GITHUB_TOKEN:}
+    api-url: ${REGISTRY_GITHUB_API:https://api.github.com}
+  bootstrap:
+    admin-username: ${REGISTRY_ADMIN_USER:admin}
+    admin-password: ${REGISTRY_ADMIN_PASSWORD:}
+    seed-builtin-catalog: ${REGISTRY_SEED_CATALOG:true}
+    seed-sample-plugins: ${REGISTRY_SEED_SAMPLE_PLUGINS:true}
+  cors-allowed-origins: ${REGISTRY_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5190,http://127.0.0.1:5190,http://localhost:4173,http://127.0.0.1:4173}
+  scheduling:
+    enabled: ${REGISTRY_SCHEDULING:true}
