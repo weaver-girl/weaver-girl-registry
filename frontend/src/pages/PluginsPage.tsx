@@ -116,6 +116,7 @@ export default function PluginsPage() {
         <Table<PluginSummary>
           rowKey="id"
           loading={loading}
+          scroll={{ x: 980 }}
           dataSource={data?.items ?? []}
           pagination={{
             current: page + 1,

@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- JDK 21
+- JDK 17
 - Node 20+ (only to build the frontend)
 - MySQL 8 (required)
 - Redis 6+ (optional; without it, token throttling and download counters degrade)

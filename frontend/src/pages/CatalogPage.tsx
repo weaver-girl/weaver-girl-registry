@@ -122,6 +122,7 @@ export default function CatalogPage() {
         <Table<CatalogRow>
           rowKey="name"
           loading={loading}
+          scroll={{ x: 900 }}
           dataSource={(data?.items ?? []).filter((row) => row.publishedVersions > 0)}
           pagination={{ pageSize: 20, showSizeChanger: false }}
           columns={[

@@ -3,7 +3,7 @@
 ## 产物
 
 一个自包含的 Spring Boot jar：`backend/target/weaver-girl-registry.jar`（约 78 MB，含前端构建与
-全部依赖）。要求 JDK 21 运行时。
+全部依赖）。要求 JDK 17 运行时。
 
 ## Docker
 

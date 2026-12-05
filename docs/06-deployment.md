@@ -3,7 +3,7 @@
 ## Artefact
 
 One self-contained Spring Boot jar: `backend/target/weaver-girl-registry.jar` (~78 MB, console build
-and all dependencies included). Needs a JDK 21 runtime.
+and all dependencies included). Needs a JDK 17 runtime.
 
 ## Docker
 

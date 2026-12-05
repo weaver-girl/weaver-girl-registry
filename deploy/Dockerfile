@@ -13,7 +13,7 @@ RUN npm run build
 # ---- backend build ---------------------------------------------------------------
 # The backend's prepare-package step copies ../frontend/dist into the jar, so the project
 # keeps the same layout in the image as in the repository.
-FROM maven:3.9-eclipse-temurin-21 AS backend
+FROM maven:3.9-eclipse-temurin-17 AS backend
 WORKDIR /project
 COPY backend/pom.xml ./backend/pom.xml
 RUN mvn -q -B -f backend/pom.xml dependency:go-offline || true
@@ -22,7 +22,7 @@ COPY --from=console /build/dist ./frontend/dist
 RUN mvn -q -B -f backend/pom.xml -DskipTests package
 
 # ---- runtime ---------------------------------------------------------------------
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:17-jre
 RUN groupadd --system app && useradd --system --gid app --home /app app \
     && mkdir -p /data/artifacts && chown -R app:app /app /data
 WORKDIR /app

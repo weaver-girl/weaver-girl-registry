@@ -39,7 +39,7 @@ those plugins are **published, versioned, checked and delivered**. That is this 
 
 ## Run locally
 
-Prerequisites: JDK 21, Node 20+, MySQL 8, Redis 6+. Docker Compose is the shortest path:
+Prerequisites: JDK 17, Node 20+, MySQL 8, Redis 6+. Docker Compose is the shortest path:
 
 ```bash
 docker compose up -d db redis          # or point the env vars at your own servers
