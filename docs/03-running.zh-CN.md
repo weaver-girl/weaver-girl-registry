@@ -90,3 +90,9 @@ docker compose up -d --build
 | 下载 404 | artifact 行在但卷上文件缺失（卷被清过）；用版本详情里的「重新校验」前先确认文件还在 |
 | 同步报 `NO_TOKEN` | 匿名请求被限流；配置 `GITHUB_TOKEN` |
 | 所有写操作 403，读正常 | 用的是只读 CI 令牌；换可写令牌或用账号登录 |
+
+## Java 目标版本
+
+项目用 `<java.version>17</java.version>` 决定编译目标，jar 可以在 JDK 17 运行时上跑。注意 Maven
+增量编译会缓存上一次的 target：改完 `java.version` 要 `./mvnw clean package`，否则 jar 里仍是旧
+的 class 版本（现象是启动报 `UnsupportedClassVersionError`）。

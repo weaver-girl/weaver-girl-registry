@@ -91,3 +91,10 @@ The console and the API share an origin; forward everything under `/` to the bac
 | Download 404 | artifact row exists but the file is gone (volume wiped); confirm the blob before re-verifying |
 | Sync reports `NO_TOKEN` | anonymous calls throttled; configure `GITHUB_TOKEN` |
 | Every write is 403 while reads work | a read-only CI token; use a writable token or the console account |
+
+## Java target
+
+The project compiles with `maven.compiler.release` from `<java.version>17</java.version>`, so the jar
+runs on a JDK 17 runtime. Note that Maven's incremental compiler caches the previous target: after
+changing `java.version`, run `./mvnw clean package`, otherwise the jar keeps the older class-file
+version (symptom: `UnsupportedClassVersionError` at startup).
